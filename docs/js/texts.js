@@ -200,7 +200,7 @@ const TEXTS = {
         startEyebrow: "GET STARTED",
         startTitle: "Three steps",
         steps: [
-            { title: "Install", textOnPypi: "One package; it brings pywebview, the window of the system.", textSoon: "Not on PyPI yet. Until then, install it from its source folder, in a virtual environment (on Windows: <code>.venv\\Scripts\\activate</code>). It brings pywebview, the window of the system." },
+            { title: "Install", textOnPypi: "One package; it brings pywebview, the window of the system. On a Mac with the Python of the system, upgrade pip first: <code>python3 -m pip install --upgrade pip</code>.", textSoon: "Not on PyPI yet. Until then, install it from its source folder, in a virtual environment (on Windows: <code>.venv\\Scripts\\activate</code>). It brings pywebview, the window of the system." },
             { title: "Write start(page)", text: "Make the objects of the window in it. Groups place them; a function runs on a click." },
             { title: "Run it", text: "A window opens. Your program ends when it is closed." },
         ],
@@ -394,7 +394,7 @@ const TEXTS = {
         startEyebrow: "BAŞLANGIÇ",
         startTitle: "Üç adım",
         steps: [
-            { title: "Kurun", textOnPypi: "Tek paket; sistemin penceresi pywebview'i de getirir.", textSoon: "Henüz PyPI'da değil. O zamana kadar kaynak klasöründen, bir sanal ortama kurun (Windows'ta: <code>.venv\\Scripts\\activate</code>). Sistemin penceresi pywebview'i de getirir." },
+            { title: "Kurun", textOnPypi: "Tek paket; sistemin penceresi pywebview'i de getirir. Mac'te sistemin Python'u ile önce pip'i güncelleyin: <code>python3 -m pip install --upgrade pip</code>.", textSoon: "Henüz PyPI'da değil. O zamana kadar kaynak klasöründen, bir sanal ortama kurun (Windows'ta: <code>.venv\\Scripts\\activate</code>). Sistemin penceresi pywebview'i de getirir." },
             { title: "start(page) yazın", text: "Pencerenin nesnelerini içinde yapın. Gruplar onları yerleştirir; tıklanınca bir fonksiyon çalışır." },
             { title: "Çalıştırın", text: "Bir pencere açılır. Pencere kapanınca programınız biter." },
         ],
