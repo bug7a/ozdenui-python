@@ -46,7 +46,7 @@ FamilySection.FADED = 0.72; // the other logos are a little softer until the mou
 FamilySection.MEMBERS = [
     { key: "components", name: "OzdenUI Components", file: "assets/family/ozdenui-components.svg", width: 360, height: 130, url: "https://bug7a.github.io/js-components/" },
     { key: "python", name: "OzdenUI for Python", file: "assets/family/ozdenui-python.svg", width: 380, height: 130, url: "https://bug7a.github.io/ozdenui-python/" },
-    { key: "go", name: "OzdenUI for Go", file: "assets/family/ozdenui-go.svg", width: 342, height: 132, url: "https://bug7a.github.io/ozdenui-go/" },
+    { key: "go", name: "OzdenUI for Go", file: "assets/family/ozdenui-go.svg", width: 375, height: 130, url: "https://bug7a.github.io/ozdenui-go/" },
     { key: "ruby", name: "OzdenUI for Ruby", file: "assets/family/ozdenui-ruby.svg", width: 364, height: 130, url: "https://bug7a.github.io/ozdenui-ruby/" },
 ];
 
