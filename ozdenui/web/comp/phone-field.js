@@ -73,16 +73,24 @@ const PhoneField = function(params = {}) {
         return box.countryCode + box.phoneMask;
     };
 
-    // The cursor goes to the first empty digit (the first "_"), or to the end when the number is full.
+    // The place of the first empty digit (the first "_"), or the end when the number is full.
+    const getFirstEmptyDigitPos = function() {
+        const firstUnderscore = inputElem.value.indexOf("_");
+        return (firstUnderscore !== -1) ? firstUnderscore : inputElem.value.length;
+    };
+
+    // The cursor goes to the first empty digit.
     const setCursorToFirstUnderscore = function() {
         if (!inputElem) return;
-        const firstUnderscore = inputElem.value.indexOf("_");
-        if (inputElem.selectionStart === firstUnderscore) return;
+        if (inputElem.selectionStart === inputElem.value.indexOf("_")) return;
 
-        const cursorPos = (firstUnderscore !== -1) ? firstUnderscore : inputElem.value.length;
+        const cursorPos = getFirstEmptyDigitPos();
         inputElem.setSelectionRange(cursorPos, cursorPos); // WHY: the caret must not jump to the end first.
         box.after(0, () => {
-            inputElem.setSelectionRange(cursorPos, cursorPos); // WHY: this moves the caret (after the browser moved it).
+            // WHY the place again, not cursorPos: on a slow computer a key typed before this timer moved the first "_",
+            //     and the old place put the next digit in the middle ("5550102030" became "+1 (535) 501-0200")
+            const cursorPosNow = getFirstEmptyDigitPos();
+            inputElem.setSelectionRange(cursorPosNow, cursorPosNow); // WHY: this moves the caret (after the browser moved it).
         });
     };
 

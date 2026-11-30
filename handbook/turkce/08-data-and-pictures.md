@@ -60,8 +60,10 @@ table = SmartTable(columns=[{"key": "name", "title": "Ad", "width": 200}, {"key"
 
 - **`SmartTable`** yalnız görünen satırları yapar: 100000 satır Mac'te ona yaklaşık 2 sn'de ulaşır ve sonra hızlı
   kalır. Bir süzgeç kutusu ve başlıklarında sıralaması vardır. Bir satır, sütunların anahtarlarıyla bir sözlük ya da
-  sütunların sırasıyla bir listedir. Değerler metin olarak gösterilir: onları Python'da biçimlendirin
-  (`f"{price:,.2f}"`).
+  sütunların sırasıyla bir listedir. Değerler metin olarak gösterilir; bir sayı sütunu sayılarını kendisi biçimlendirir:
+  `{"key": "price", "title": "Fiyat", "number_format": {"style": "currency", "currency": "TRY", "locale": "tr-TR"}}`
+  1200'ü "₺1.200,00" gösterir ve sayıya göre sıralar (Python'da biçimlendirdiğiniz bir metin, `f"{price:,.2f} ₺"`, metin
+  olarak sıralanır).
 - **`DataTable`** birkaç yüz satıra kadar içindir; sütunları metinlerine göre genişler, `show_search=True` bir arama
   kutusu ekler ve `table.selected_row` satırı sizin verdiğiniz hâliyle verir.
 - `examples/csv_viewer.py` bir CSV dosyasını bir SmartTable'da açar.

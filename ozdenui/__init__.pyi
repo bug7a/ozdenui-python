@@ -1861,9 +1861,11 @@ class SmartTable(_TypedComponent):
     box, sorting on its titles and the keys of a list (arrows, Page Up / Down, Home, End, Enter).
 
     SmartTable(columns=[{"key": "name", "title": "Name", "width": 200}], rows=[{"name": "Ada"}], height=300)
-    A column: key, title (the key by default), width (px), type ("string", "integer", "boolean"), sortable (True).
-    A row: a dict by the keys of the columns, or a list in the order of the columns. The values are shown as text:
-    format them in Python. on_select(table, row): a click, or Enter on a row (row: the dict). table.rows is kept in
+    A column: key, title (the key by default), width (px), type ("string", "integer", "boolean"), sortable (True),
+    number_format: the options of Intl.NumberFormat, Ex: {"style": "currency", "currency": "USD"} shows 1200 as
+    "$1,200.00" (the language of the window; "locale": "tr-TR" for another), and the rows keep the numbers, so a sort
+    is by the number. A row: a dict by the keys of the columns, or a list in the order of the columns. The other
+    values are shown as text. on_select(table, row): a click, or Enter on a row (row: the dict). table.rows is kept in
     Python; table.selected_row asks the page which row is selected now (the arrow keys move it without an event).
     height: a number or "100%": the rows fill it; none: as high as line_count rows. width: "100%" by default.
     style_name: "light" (default; its old name "classic"), "dark" (a dark page), "green".

@@ -58,6 +58,10 @@ SPDX-License-Identifier: Apache-2.0
 - allowHtml: 0 (default): the values of the cells are written as plain text (a name or a title a user wrote does not
   run as HTML). 1: the values are written as HTML (Ex: "<b>12</b>"). Your own values written with cell.label.text in
   createCellView / updateCellView are not touched.
+- numberFormat on a column: its numbers are shown in a format (the options of Intl.NumberFormat), and the data keeps
+  the number, so a sort is by the number, the filter looks in the number and updateCellView gets the number.
+  Ex: { name: "AMOUNT", dataTitle: "amount", numberFormat: { style: "currency", currency: "USD" } }: 1200 -> "$1,200.00".
+  The language is locale (above), or a locale of its own: numberFormat: { locale: "tr-TR", style: "currency", currency: "TRY" }.
 
 
 */
@@ -252,6 +256,33 @@ const SmartTable = function (params = {}) {
         return NaN;
     };
 
+    // "language options" -> Intl.NumberFormat (null: the options were wrong)
+    const numberFormatters = new Map();
+
+    const getNumberFormatter = function (options) {
+        const locale = options.locale || box.locale || document.documentElement.lang || DEFAULT_LOCALE;
+        const key = locale + " " + JSON.stringify(options);
+        if (numberFormatters.has(key)) return numberFormatters.get(key);
+        let formatter = null;
+        try {
+            formatter = new Intl.NumberFormat(locale, options);
+        } catch (error) {
+            // WHY: a wrong language tag or option (Ex: style "currency" with no currency) throws: the number is shown as it is
+            console.warn("SmartTable: numberFormat " + JSON.stringify(options) + ": " + error.message);
+        }
+        numberFormatters.set(key, formatter);
+        return formatter;
+    };
+
+    // The text of a value in its cell: a number of a column with numberFormat is formatted, any other value stays.
+    const getShownValue = function (titleData, value) {
+        if (!titleData.numberFormat) return value;
+        const number = toSortNumber(value);
+        if (!Number.isFinite(number)) return value;
+        const formatter = getNumberFormatter(titleData.numberFormat);
+        return formatter ? formatter.format(number) : value;
+    };
+
     // *** PUBLIC VARIABLES:
     // State of component [var]
     box.state = "normal";
@@ -339,13 +370,15 @@ const SmartTable = function (params = {}) {
             const titleData = box.titleDataList[j];
             const cell = itemLine["itemCell" + j];
             const newValue = rowData[titleData.dataTitle] ?? "";
+            const shownValue = getShownValue(titleData, newValue);
 
-            // The DOM is touched only when the value changed
+            // The DOM is touched only when the text changed
             // WHY: label.text gives the innerHTML (a string): a number or a value with "&" was always different. The cell keeps the last value it wrote.
-            if (!("lastValue" in cell) || cell.lastValue !== newValue) { // WHY: without !==, 0 and "" were the same.
-                cell.lastValue = newValue;
+            // WHY the shown value: a new locale changes the text of the same number.
+            if (!("lastValue" in cell) || cell.lastValue !== shownValue) { // WHY: without !==, 0 and "" were the same.
+                cell.lastValue = shownValue;
                 // WHY plainText: a value from a user (a name, a title) ran as HTML in the cell
-                setText(cell.label, newValue);
+                setText(cell.label, shownValue);
             }
 
             if (box.updateCellView) box.updateCellView(cell, j, newValue, box);
@@ -1058,6 +1091,7 @@ const SmartTable = function (params = {}) {
     box.setLocale = function (locale) {
         box.locale = locale;
         box.updateInfoLabel();
+        box.refreshData(); // WHY: the numbers of a column with numberFormat are written in it
     };
     // USAGE: smartTable.setLocale("en-US")
 

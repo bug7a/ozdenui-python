@@ -236,7 +236,8 @@ component can change it: `field.unit_text = "kg"`.
 - **`Tooltip`** has three forms: a hint under the mouse, `Tooltip.show()` a bubble at an object, and
   `Tooltip.popover(button, make_content)`, a bubble that stays and holds objects: `make_content()` makes them when it opens.
 - **`SmartTable`** makes only the rows that are seen: 100000 rows reach it in about 2 s on a Mac, and then it stays fast.
-  A row is a dict by the keys of the columns, or a list in their order.
+  A row is a dict by the keys of the columns, or a list in their order. A column of numbers formats them itself and
+  sorts by the number: `{"key": "price", "number_format": {"style": "currency", "currency": "USD"}}` ("$1,200.00").
 - **`LogView`** takes the output of your program: `log.capture_print()` sends `print()` into it (and the errors, as
   errors), `logging.getLogger().addHandler(log.logging_handler())` the `logging` module.
 - **`ImageView`** and `Icon(picture=...)` take a path, bytes, a Pillow image, a matplotlib figure or an address
@@ -469,7 +470,7 @@ in one color: `App(style="minimal", accent="#2A78D6")`).
   3.15 on macOS and Windows, the Python of Ubuntu 24.04 with GTK on Linux). On Linux only GTK was tried, not Qt.
 - A callback that must answer at once can not be a Python function, because the answer comes later: the
   `on_before_click` of a SmartButton, an `on_close` of Tabs that returns `False`, the `validate` of a TagInput, and functions
-  that build objects inside a component (`createItemView` of a list, `createCellView`). Format the values of a SmartTable in Python;
+  that build objects inside a component (`createItemView` of a list, `createCellView`). A SmartTable formats its numbers with `number_format`;
   a number of a `GraphBox` or a `Stepper` takes a format text. The same for the `color_of` and `options_of` of a JsonEditor
   (its `columns` give the choices), and its `on_pick_color` and `on_pick_picture`: their cell is written with a function of
   the page. Without them a color cell opens the color picker of the web view, and a picture cell takes its address as a text.
