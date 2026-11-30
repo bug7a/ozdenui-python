@@ -59,7 +59,9 @@ table = SmartTable(columns=[{"key": "name", "title": "Name", "width": 200}, {"ke
 
 - **`SmartTable`** makes only the rows that are seen: 100000 rows reach it in about 2 s on a Mac, and then it stays
   fast. It has a filter box and sorting on its titles. A row is a dict by the keys of the columns, or a list in their
-  order. The values are shown as text: format them in Python (`f"{price:,.2f}"`).
+  order. The values are shown as text, and a column of numbers formats its numbers itself:
+  `{"key": "price", "title": "Price", "number_format": {"style": "currency", "currency": "USD"}}` shows 1200 as
+  "$1,200.00" and sorts by the number (a text you formatted in Python, `f"${price:,.2f}"`, sorts as a text).
 - **`DataTable`** is for up to a few hundred rows; its columns fit their texts, `show_search=True` adds a search box,
   and `table.selected_row` is the row as you gave it.
 - `examples/csv_viewer.py` opens a CSV file in a SmartTable.

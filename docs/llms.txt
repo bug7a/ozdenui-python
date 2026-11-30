@@ -121,8 +121,9 @@ Each is a class of `ozdenui`; its state is read from Python (`field.text`, `sele
 - The file dialogs of the system: `open_file()`, `save_file()`, `choose_folder()` return a real path or `None`.
 - A picture (`Icon(picture=)`, `ImageView`) takes a path, bytes, a Pillow image or a matplotlib figure.
 - `SmartTable`: a row may carry keys that are not columns (`"id": 7`); `table.selected_row` and
-  `on_select(table, row)` give them back, so find a row by its id, not by its texts. The values are shown as text:
-  format the numbers in Python.
+  `on_select(table, row)` give them back, so find a row by its id, not by its texts. Numbers stay numbers in the
+  rows; a column formats them: `{"key": "amount", "number_format": {"style": "currency", "currency": "USD"}}` (a text
+  you formatted, "$1,200.00", sorts as a text).
 - A component of the kit without a class: `Component("Gauge", value=72)` with `App(start, components=["Gauge"])`.
 
 ### Looks
